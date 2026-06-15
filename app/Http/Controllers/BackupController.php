@@ -9,12 +9,12 @@ use Barryvdh\DomPDF\Facade\Pdf;
 class BackupController extends Controller
 {
     
-    public function create()
+public function create()
     {
         return view('backups.create');
     }
 
-    public function store(Request $request)
+public function store(Request $request)
     { 
         $request->validate([
             'backup_type'     => 'required|string',
@@ -38,9 +38,10 @@ class BackupController extends Controller
         return redirect()->back()->with('success', 'Backup record logged successfully!');
 }
 
-        public function index(Request $request)
+public function index(Request $request)
 {
-    // Only query data if the show_all toggle or filters are active
+    $perPage = $request->get('per_page', 10);
+
     if ($request->has('show_all') || $request->has('from_date')) {
         $query = Backup::query();
 
@@ -51,10 +52,10 @@ class BackupController extends Controller
             $query->whereDate('backup_datetime', '<=', $request->to_date);
         }
 
-        // Fetch filtered results or all results
-        $backups = $request->has('show_all') ? $query->get() : $query->paginate($request->get('per_page', 10));
+        $backups = $query->paginate($perPage);
+        
+        $backups->appends($request->all());
     } else {
-        // Return an empty collection if the user hasn't clicked "Show All" or filtered yet
         $backups = collect();
     }
 
@@ -63,10 +64,8 @@ class BackupController extends Controller
 
 public function exportPDF(Request $request)
 {
-    // 1. Initialize the query builder line
     $query = Backup::query();
 
-    // 2. Enforce the date filters directly for the PDF generator
     if ($request->filled('from_date')) {
         $query->whereDate('backup_datetime', '>=', $request->from_date);
     }
@@ -75,10 +74,8 @@ public function exportPDF(Request $request)
         $query->whereDate('backup_datetime', '<=', $request->to_date);
     }
 
-    // 3. Retrieve the matching records matching your selection range
     $backups = $query->get();
 
-    // 4. Pass the $backups data collection straight into your PDF template view matrix
     $pdf = \Pdf::loadView('backups.pdf', compact('backups'));
     
     return $pdf->download('backup_logs_report.pdf');

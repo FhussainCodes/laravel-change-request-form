@@ -70,12 +70,11 @@
                         
                         <div class="w-full md:w-32">
                             <label for="per_page" class="block text-sm font-semibold text-gray-700 mb-1">Show Entries</label>
-                            <select name="per_page" id="per_page" onchange="this.form.submit()" 
-                                    class="w-full rounded-md border-gray-300 shadow-sm text-sm h-10 border p-2 focus:ring-blue-500 focus:border-blue-500">
-                                <option value="5" {{ request('per_page') == 5 ? 'selected' : '' }}>5</option>
-                                <option value="10" {{ request('per_page') == 10 || !request('per_page') ? 'selected' : '' }}>10</option>
-                                <option value="25" {{ request('per_page') == 25 ? 'selected' : '' }}>25</option>
-                            </select>
+                            <select id="per_page_dropdown" name="per_page" class="rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
+    <option value="5" {{ request('per_page') == 5 ? 'selected' : '' }}>5</option>
+    <option value="10" {{ request('per_page') == 10 || !request('per_page') ? 'selected' : '' }}>10</option>
+    <option value="25" {{ request('per_page') == 25 ? 'selected' : '' }}>25</option>
+</select>
                         </div>
 
                         <div class="flex-1">
@@ -94,16 +93,14 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-gray-100">
                         <div>
                             @if(request('show_all') == 1)
-    <!-- If data is showing, button changes to a gray "Hide" state and links back to the clean URL -->
-                        <a href="{{ route('backups.index') }}" class="bg-gray-600 hover:bg-gray-700 text-white font-medium text-sm h-10 px-5 rounded-md shadow-sm inline-flex items-center justify-center transition">
-                            🙈 Hide Data from Browser
-                         </a>
-                @else
-    <!-- If data is hidden, button shows the blue "Show" state and appends the show_all parameter -->
-                        <a href="{{ route('backups.index', ['show_all' => 1]) }}" class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm h-10 px-5 rounded-md shadow-sm inline-flex items-center justify-center transition">
-                                 Show All Data in Browser
-                        </a>
-                        @endif
+    <button type="button" onclick="toggleViewVisibility(false)" class="bg-gray-600 hover:bg-gray-700 text-white font-medium text-sm h-10 px-5 rounded-md shadow-sm inline-flex items-center justify-center transition">
+        🙈 Hide Data from Browser
+    </button>
+@else
+    <button type="button" onclick="toggleViewVisibility(true)" class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm h-10 px-5 rounded-md shadow-sm inline-flex items-center justify-center transition">
+        Show All Data in Browser
+    </button>
+@endif
 
                         </div>
                         
