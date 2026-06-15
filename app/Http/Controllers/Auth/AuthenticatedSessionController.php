@@ -22,13 +22,20 @@ class AuthenticatedSessionController extends Controller
     /**
      * Handle an incoming authentication request.
      */
+    /**
+     * Handle an incoming authentication request.
+     */
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
 
         $request->session()->regenerate();
 
-       return redirect()->intended(route('backups.index', absolute: false));
+        if (strtoupper(Auth::user()->name) === 'STEVE') {
+            return redirect()->intended(route('change-requests.index', absolute: false));
+        }
+
+        return redirect()->intended(route('backups.index', absolute: false));
     }
 
     /**

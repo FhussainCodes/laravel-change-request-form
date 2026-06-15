@@ -71,10 +71,10 @@
                         <div class="w-full md:w-32">
                             <label for="per_page" class="block text-sm font-semibold text-gray-700 mb-1">Show Entries</label>
                             <select id="per_page_dropdown" name="per_page" class="rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
-    <option value="5" {{ request('per_page') == 5 ? 'selected' : '' }}>5</option>
-    <option value="10" {{ request('per_page') == 10 || !request('per_page') ? 'selected' : '' }}>10</option>
-    <option value="25" {{ request('per_page') == 25 ? 'selected' : '' }}>25</option>
-</select>
+                                <option value="5" {{ request('per_page') == 5 ? 'selected' : '' }}>5</option>
+                                <option value="10" {{ request('per_page') == 10 || !request('per_page') ? 'selected' : '' }}>10</option>
+                                <option value="25" {{ request('per_page') == 25 ? 'selected' : '' }}>25</option>
+                            </select>
                         </div>
 
                         <div class="flex-1">
@@ -93,14 +93,14 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-gray-100">
                         <div>
                             @if(request('show_all') == 1)
-    <button type="button" onclick="toggleViewVisibility(false)" class="bg-gray-600 hover:bg-gray-700 text-white font-medium text-sm h-10 px-5 rounded-md shadow-sm inline-flex items-center justify-center transition">
-        🙈 Hide Data from Browser
-    </button>
-@else
-    <button type="button" onclick="toggleViewVisibility(true)" class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm h-10 px-5 rounded-md shadow-sm inline-flex items-center justify-center transition">
-        Show All Data in Browser
-    </button>
-@endif
+                        <button type="button" onclick="toggleViewVisibility(false)" class="bg-gray-600 hover:bg-gray-700 text-white font-medium text-sm h-10 px-5 rounded-md shadow-sm inline-flex items-center justify-center transition">
+                            🙈 Hide Data from Browser
+                        </button>
+                    @else
+                        <button type="button" onclick="toggleViewVisibility(true)" class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm h-10 px-5 rounded-md shadow-sm inline-flex items-center justify-center transition">
+                                Show All Data in Browser
+                        </button>
+                    @endif
 
                         </div>
                         
