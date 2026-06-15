@@ -37,23 +37,21 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($backups as $backup)
-                <tr>
-                    <td>{{ $loop->iteration }}</td>
-                    <td><span class="badge">{{ $backup->backup_type }}</span></td>
-                    <td>{{ \Carbon\Carbon::parse($backup->backup_datetime)->format('M d, Y h:i A') }}</td>
-                    <td>
-                        @if($backup->image)
-                            <div class="img-container">
-                                <img src="{{ public_path('uploads/backups/' . $backup->image) }}" class="backup-img" alt="Proof Photo">
-                            </div>
-                        @else
-                            <span style="color: #999;">No image attached</span>
-                        @endif
-                    </td>
-                </tr>
-            @endforeach
-        </tbody>
+    @foreach($backups as $index => $backup)
+        <tr>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ $backup->backup_type }}</td>
+            <td>{{ \Carbon\Carbon::parse($backup->backup_datetime)->format('M d, Y h:i A') }}</td>
+            <td>
+                @if($backup->image)
+                    <img src="{{ public_path('uploads/backups/' . $backup->image) }}" style="width: 45px; height: 45px; object-fit: cover;">
+                @else
+                    <span>No image</span>
+                @endif
+            </td>
+        </tr>
+    @endforeach
+</tbody>
     </table>
 
 </body>

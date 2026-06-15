@@ -40,44 +40,48 @@ class BackupController extends Controller
 
         public function index(Request $request)
 {
-   
-    //  $backups = Backup::where('created_by', auth()->user()->name)
-    //                  ->latest()
-    //                  ->get();
-    // return view('backups.index', compact('backups'));
-    
-        $query = Backup::where('created_by', auth()->user()->name);
+    // Only query data if the show_all toggle or filters are active
+    if ($request->has('show_all') || $request->has('from_date')) {
+        $query = Backup::query();
 
         if ($request->filled('from_date')) {
             $query->whereDate('backup_datetime', '>=', $request->from_date);
         }
-
         if ($request->filled('to_date')) {
             $query->whereDate('backup_datetime', '<=', $request->to_date);
         }
 
-        $backups = $query->latest()->get();
+        // Fetch filtered results or all results
+        $backups = $request->has('show_all') ? $query->get() : $query->paginate($request->get('per_page', 10));
+    } else {
+        // Return an empty collection if the user hasn't clicked "Show All" or filtered yet
+        $backups = collect();
+    }
 
-        return view('backups.index', compact('backups'));
+    return view('backups.index', compact('backups'));
 }
 
-public function exportPdf(Request $request)
-    {
-        $query = Backup::where('created_by', auth()->user()->name);
+public function exportPDF(Request $request)
+{
+    // 1. Initialize the query builder line
+    $query = Backup::query();
 
-        if ($request->filled('from_date')) {
-            $query->whereDate('backup_datetime', '>=', $request->from_date);
-        }
-
-        if ($request->filled('to_date')) {
-            $query->whereDate('backup_datetime', '<=', $request->to_date);
-        }
-
-        $backups = $query->latest()->get();
-
-        $pdf = Pdf::loadView('backups.pdf', compact('backups'));
-
-        return $pdf->download('backup_logs_report.pdf');
+    // 2. Enforce the date filters directly for the PDF generator
+    if ($request->filled('from_date')) {
+        $query->whereDate('backup_datetime', '>=', $request->from_date);
     }
+    
+    if ($request->filled('to_date')) {
+        $query->whereDate('backup_datetime', '<=', $request->to_date);
+    }
+
+    // 3. Retrieve the matching records matching your selection range
+    $backups = $query->get();
+
+    // 4. Pass the $backups data collection straight into your PDF template view matrix
+    $pdf = \Pdf::loadView('backups.pdf', compact('backups'));
+    
+    return $pdf->download('backup_logs_report.pdf');
+}
 
 }
