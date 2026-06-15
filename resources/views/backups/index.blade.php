@@ -65,9 +65,9 @@
 
             <div class="bg-white shadow rounded-lg p-6 border border-gray-200">
                 <form action="{{ route('backups.index') }}" method="GET" onsubmit="return validateFilterForm()" class="flex flex-col gap-4">
+                    <input type="hidden" name="show_data" id="show_data_hidden" value="{{ request('show_data', request('from_date') ? '1' : '0') }}">
                     
                     <div class="flex flex-col md:flex-row md:items-end gap-4">
-                        
                         <div class="w-full md:w-32">
                             <label for="per_page" class="block text-sm font-semibold text-gray-700 mb-1">Show Entries</label>
                             <select id="per_page_dropdown" name="per_page" class="rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm">
@@ -92,13 +92,13 @@
 
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-gray-100">
                         <div>
-                            @if(request('hide_all') == 1)
-                                <button type="button" onclick="toggleViewVisibility(true)" class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm h-10 px-5 rounded-md shadow-sm inline-flex items-center justify-center transition">
-                                    Show All Data in Browser
+                            @if(request('show_data') == 1 || request('from_date'))
+                                <button type="button" onclick="toggleViewVisibility(false)" class="bg-slate-800 hover:bg-slate-900 text-white font-medium text-sm h-10 px-5 rounded-md shadow-sm inline-flex items-center justify-center transition">
+                                    Status: 🙈 Hide Data from Browser
                                 </button>
                             @else
-                                <button type="button" onclick="toggleViewVisibility(false)" class="bg-gray-600 hover:bg-gray-700 text-white font-medium text-sm h-10 px-5 rounded-md shadow-sm inline-flex items-center justify-center transition">
-                                    Status: 🙈 Hide Data from Browser
+                                <button type="button" onclick="toggleViewVisibility(true)" class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm h-10 px-5 rounded-md shadow-sm inline-flex items-center justify-center transition">
+                                    Show All Data in Browser
                                 </button>
                             @endif
                         </div>
@@ -121,7 +121,7 @@
                 </form>
             </div>
 
-            @if(request('hide_all') != 1)
+            @if(request('show_data') == 1 || request('from_date'))
                 <div class="bg-white shadow rounded-lg border border-gray-200 p-6 overflow-x-auto">
                     <table class="w-full text-sm text-left text-gray-700 border-collapse">
                         <thead class="text-xs uppercase bg-gray-100 font-bold text-gray-700">
@@ -163,12 +163,11 @@
                                     <td colspan="5" class="px-6 py-10 border border-gray-200 text-center text-gray-400 italic">
                                         No records found matching your logging parameters.
                                     </td>
-                                endtr>
-                            @endforelse
+                                </tr> @endforelse
                         </tbody>
                     </table>
 
-                    @if(!request('hide_all') && method_exists($backups, 'links'))
+                    @if(method_exists($backups, 'links'))
                         <div class="mt-4">
                             {{ $backups->links() }}
                         </div>
@@ -180,12 +179,13 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"></path>
                     </svg>
                     <p class="text-base font-semibold text-gray-700">Data logs are currently hidden.</p>
-                    <p class="text-xs text-gray-400 mt-1">Click the "Show All Data in Browser" button above to pull the active database logs.</p>
+                    <p class="text-xs text-gray-400 mt-1">Use filter parameters or click the action button to display records.</p>
                 </div>
             @endif
 
         </div>
     </main>
-<script src="{{asset('js/downloadBackupPDF.js')}}"></script>
+
+    <script src="{{asset('js/DownloadBackupPDF.js')}}"></script>
 </body>
 </html>
