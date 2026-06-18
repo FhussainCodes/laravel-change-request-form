@@ -30,7 +30,8 @@ A secure, full-stack enterprise web application engineered to automate internal 
 * **Backend:** PHP (Laravel MVC Framework)
 * **Frontend:** Blade Templating Engine, Tailwind CSS, JavaScript (Vanilla DOM)
 * **Database:** MySQL
-* **Mailing:** SMTP Protocol Integration
+* **Security & Auth:** Authentication, Request Validation, Role-Based Access Control (RBAC) Middleware
+* **Mailing:** SMTP Protocol Integration (Automated Notifications)
 * **Document Rendering:** Dompdf / Laravel PDF Package
 
 ---
