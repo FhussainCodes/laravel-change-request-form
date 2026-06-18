@@ -9,7 +9,6 @@ class Backup extends Model
 {
         use HasFactory;
 
-    // Defines the database columns that can be filled by our form
     protected $fillable = [
         'backup_type',
         'backup_datetime',

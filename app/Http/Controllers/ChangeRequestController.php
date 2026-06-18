@@ -30,7 +30,6 @@ class ChangeRequestController extends Controller
         return redirect()->route('change-requests.index');
     }
     
-
     $lastrecord = ChangeRequest::orderBy('request_no', 'desc')->first();
     $newID = $lastrecord ? $lastrecord->request_no + 1 : 1;
     $module = request('module', ''); 
@@ -130,7 +129,6 @@ public function getUsersByModule(Request $request)
         Mail::to(env('ENGINEER_EMAIL'))->send(new EngineerAssignmentNotice($changeRequest));
 
     return redirect()->route('change-requests.index')->with('success', 'Optional fields updated successfully!');
-
 }
 
     public function destroy($id)
