@@ -96,7 +96,6 @@ public function getUsersByModule(Request $request)
     }
 
     $changeRequest = ChangeRequest::where('request_no', $id)->firstOrFail();
-
     $moduleUsers = \App\Models\User::where('module', $changeRequest->project_module)->get();
 
     return view('change_requests.admin_edit', compact('changeRequest', 'moduleUsers'));
@@ -110,7 +109,6 @@ public function getUsersByModule(Request $request)
     }
 
     $changeRequest = ChangeRequest::where('request_no', $id)->firstOrFail();
-    
     $changeRequest->update([
         'assigned_to'   => $request->assigned_to,
         'assigned_date' => $request->assigned_date,
