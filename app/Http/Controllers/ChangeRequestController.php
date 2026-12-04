@@ -136,7 +136,6 @@ public function getUsersByModule(Request $request)
     }
 
     $changeRequest = ChangeRequest::where('request_no', $id)->firstOrFail();
-
     $changeRequest->delete();
 
     return redirect()->route('change-requests.index')
