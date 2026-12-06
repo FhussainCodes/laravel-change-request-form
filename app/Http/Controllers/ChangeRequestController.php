@@ -76,7 +76,6 @@ public function getUsersByModule(Request $request)
         // Mail::to(auth()->user()->email)
         // ->cc(auth()->user()->email)
         // ->send(new UserRequestSubmitted($newRequest));
-
         Mail::to(env('USER_EMAIL'))->send(new UserRequestSubmitted($newRequest));
         Mail::to(env('ADMIN_EMAIL'))->send(new AdminNewRequestAlert($newRequest));
 
