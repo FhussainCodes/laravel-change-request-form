@@ -85,7 +85,6 @@ public function getUsersByModule(Request $request)
 
     public function show()
     {
-
     }
 
     public function edit($id)
