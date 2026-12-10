@@ -20,7 +20,6 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth'])->group(function () {
-    
     Route::get("/get-users-by-module", [ChangeRequestController::class, "getUsersByModule"])->name('get-users');
     Route::resource("change-requests", ChangeRequestController::class);
     Route::get('/backups/create', [BackupController::class, 'create'])->name('backups.create');
