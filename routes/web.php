@@ -29,5 +29,6 @@ Route::middleware(['auth'])->group(function () {
    Route::get('/backups/export-pdf', [BackupController::class, 'exportPDF'])->name('backups.export_pdf');
 });
 
+
 require __DIR__.'/auth.php';
 
